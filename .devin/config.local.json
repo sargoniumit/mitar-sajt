@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(npm)",
+      "Exec(curl)",
+      "Exec(npx vite)",
+      "Exec(mkdir)",
+      "Exec(sleep)"
+    ]
+  }
+}
