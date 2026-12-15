@@ -12,8 +12,8 @@ export const MREZE = [
   },
   {
     naziv: 'Facebook',
-    url: 'https://facebook.com/vas-profil',
-    nalog: 'Vaša firma',
+    url: 'https://www.facebook.com/parketns',
+    nalog: 'parketns',
     ikonica: 'facebook',
     aktivna: true,
   },
@@ -22,13 +22,13 @@ export const MREZE = [
     url: 'https://tiktok.com/@vas-profil',
     nalog: '@vas-profil',
     ikonica: 'tiktok',
-    aktivna: true,
+    aktivna: false,
   },
   {
     naziv: 'YouTube',
     url: 'https://youtube.com/@vas-kanal',
     nalog: 'Vaš kanal',
     ikonica: 'youtube',
-    aktivna: true,
+    aktivna: false,
   },
 ]

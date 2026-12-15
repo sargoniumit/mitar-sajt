@@ -1,48 +1,49 @@
 // ============================================================
 // UTISCI KLIJENATA — ovde dodajte prave recenzije.
 // Svaka stavka: ocena (1–5), tekst, ime, posao/grad, izvor.
+// Savet: držite tekst kratkim (1–2 rečenice) radi urednih kartica.
 // ============================================================
 export const RECENZIJE = [
   {
     ocena: 5,
-    tekst: 'Parket su ugradili precizno i po dogovorenom roku. Riblja kost izgleda savršeno, a stan su ostavili čistim nakon završetka posla.',
+    tekst: 'Parket su ugradili precizno i u roku. Riblja kost izgleda savršeno.',
     ime: 'Marko P.',
-    posao: 'Ugradnja hrastovog parketa – riblja kost',
-    izvor: 'Google recenzija',
+    posao: 'Hrastov parket – riblja kost',
+    izvor: 'Google',
   },
   {
     ocena: 5,
-    tekst: 'Stari parket nam je nakon hoblovanja i lakiranja bukvalno izgledao kao nov. Profesionalan pristup i fer cena.',
+    tekst: 'Stari parket posle hoblovanja izgleda kao nov. Fer cena.',
     ime: 'Jelena S.',
-    posao: 'Hoblovanje i lakiranje parketa',
-    izvor: 'Google recenzija',
+    posao: 'Hoblovanje i lakiranje',
+    izvor: 'Google',
   },
   {
     ocena: 5,
-    tekst: 'Dogovor, rokovi i izvedba — sve kako treba. Višeslojni parket su položili brzo i uredno, bez ikakvih problema.',
+    tekst: 'Dogovor, rokovi i izvedba — sve kako treba. Brzo i uredno.',
     ime: 'Stefan Đ.',
-    posao: 'Ugradnja višeslojnog parketa',
+    posao: 'Višeslojni parket',
     izvor: 'Preporuka',
   },
   {
     ocena: 4,
-    tekst: 'Kvalitetan rad i ljubazna ekipa. Jedina zamerka je što su završili dan kasnije nego planirano, ali rezultat je odličan.',
+    tekst: 'Kvalitetan rad i ljubazna ekipa. Rezultat je odličan.',
     ime: 'Milica N.',
-    posao: 'Renovacija parketa u stanu',
-    izvor: 'Google recenzija',
+    posao: 'Renovacija parketa',
+    izvor: 'Google',
   },
   {
     ocena: 5,
-    tekst: 'Ugradili su nam parket u celoj kući. Sve spojeve su poravnali milimetarski, a posle posla nije bilo ni trunke prašine.',
+    tekst: 'Parket u celoj kući položen milimetarski, bez prašine.',
     ime: 'Dragan I.',
-    posao: 'Ugradnja hrastovog parketa',
+    posao: 'Hrastov parket',
     izvor: 'Preporuka',
   },
   {
     ocena: 5,
-    tekst: 'Preporučujem svima! Parket iz 90-ih su nam vratili u život — mat lak izgleda fantastično. Tačni, brzi i pedantni.',
+    tekst: 'Vratili su parket iz 90-ih u život. Tačni i pedantni.',
     ime: 'Ana K.',
-    posao: 'Hoblovanje i lakiranje parketa',
-    izvor: 'Google recenzija',
+    posao: 'Hoblovanje i lakiranje',
+    izvor: 'Google',
   },
 ]

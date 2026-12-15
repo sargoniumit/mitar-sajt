@@ -162,11 +162,11 @@ function ONama() {
         <p className="mt-6 text-lg text-muted text-center max-w-3xl mx-auto">
           {O_NAMA_TEKST}
         </p>
-        <ul className="mt-14 max-w-4xl mx-auto grid grid-cols-2 gap-10 lg:grid-cols-3 lg:gap-8">
+        <ul className="mt-10 max-w-3xl mx-auto grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-3">
           {USP.map((usp, i) => (
             <li
               key={usp.tekst}
-              className={`flex flex-col items-center text-center gap-3 ${i === USP.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}
+              className={`flex flex-col items-center text-center gap-2 ${i === 0 ? 'col-span-2 lg:col-span-1' : ''}`}
             >
               <img
                 src={usp.ikonica}
@@ -207,7 +207,7 @@ function Usluge() {
           {USLUGE.map((u) => (
             <div
               key={u.naslov}
-              className="bg-white rounded-xl p-5 sm:p-6 border border-line shadow-sm hover:shadow-md hover:-translate-y-1 transition-all shrink-0 snap-start w-[42%] sm:w-[30%] lg:w-[22%] aspect-square flex flex-col items-center justify-center text-center gap-4"
+              className="bg-white rounded-xl p-5 sm:p-6 border border-line shadow-sm [@media(hover:hover)]:hover:shadow-md [@media(hover:hover)]:hover:-translate-y-1 transition-all shrink-0 snap-start w-[42%] sm:w-[30%] lg:w-[22%] aspect-square flex flex-col items-center justify-center text-center gap-4"
             >
               <div className="w-14 h-14 sm:w-16 sm:h-16 bg-brand-600 text-white rounded-xl flex items-center justify-center overflow-hidden">
                 {(u.ikonica || IKONICA_USLUGE) ? (
@@ -449,7 +449,7 @@ function Recenzije() {
               className="bg-white rounded-xl p-5 sm:p-8 border border-line shadow-sm flex flex-col"
             >
               <Zvezdice ocena={r.ocena} />
-              <blockquote className="mt-4 text-muted flex-1 text-sm leading-relaxed">„{r.tekst}"</blockquote>
+              <blockquote className="mt-4 text-muted flex-1 text-sm leading-relaxed line-clamp-5">„{r.tekst}"</blockquote>
               <figcaption className="mt-6 pt-4 border-t border-line text-sm">
                 <p className="font-semibold text-ink">{r.ime}</p>
                 <p className="text-muted">{r.posao}</p>
