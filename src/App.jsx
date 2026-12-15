@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { RADOVI } from './data/radovi'
+import { RADOVI, VIDEO_SNIMCI } from './data/radovi'
 import { MREZE } from './data/mreze'
 import { RECENZIJE } from './data/recenzije'
 
@@ -31,12 +31,12 @@ const USP = [
 const IKONICA_USLUGE = '/images/usluge/259602.png'
 
 const USLUGE = [
-  { naslov: 'Postavljanje parketa', opis: 'Ugradnja svih vrsta parketa, laminata i tarketta' },
-  { naslov: 'Hoblovanje parketa', opis: 'Hoblovanje starih i novih, tek ugradjenih podnih obloga kao i bajcovanje' },
-  { naslov: 'Fugovanje parketa', opis: '[Opis treće usluge — šta obuhvata i kome je namenjena.]' },
-  { naslov: 'Poliranje parketa', opis: '[Opis četvrte usluge — šta obuhvata i kome je namenjena.]' },
-  { naslov: 'Lakiranje parketa', opis: '[Opis četvrte usluge — šta obuhvata i kome je namenjena.]' },
-  { naslov: 'Ugradnja raznih tipova lajsni', opis: '[Opis četvrte usluge — šta obuhvata i kome je namenjena.]' },
+  { naslov: 'Postavljanje parketa' },
+  { naslov: 'Hoblovanje parketa' },
+  { naslov: 'Fugovanje parketa' },
+  { naslov: 'Poliranje parketa' },
+  { naslov: 'Lakiranje parketa' },
+  { naslov: 'Ugradnja raznih tipova lajsni' },
  
 ]
 
@@ -339,13 +339,9 @@ const MEDIJI = RADOVI.flatMap((rad) =>
   rad.mediji.map((m) => ({ ...m, naslov: rad.naslov, opis: rad.opis }))
 )
 
-// Indeks prvog medijuma zadatog rada u MEDIJI nizu
-function prviMedijIndeks(radIndeks) {
-  return RADOVI.slice(0, radIndeks).reduce((n, r) => n + r.mediji.length, 0)
-}
-
 function Radovi() {
   const [otvoren, setOtvoren] = useState(null)
+  const [idx, setIdx] = useState(0)
 
   const zatvori = useCallback(() => setOtvoren(null), [])
   const prethodna = useCallback(
@@ -365,42 +361,81 @@ function Radovi() {
           Pogledajte primere ugradnje, hoblovanja i lakiranja parketa iz naših prethodnih projekata.
         </p>
 
-        <div className="mt-14 grid gap-6 grid-cols-2 lg:grid-cols-3">
-          {RADOVI.map((rad, i) => (
-            <button
-              key={rad.naslov}
-              onClick={() => setOtvoren(prviMedijIndeks(i))}
-              className="group text-left rounded-xl overflow-hidden border border-line shadow-sm hover:shadow-md hover:-translate-y-1 transition-all bg-white"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                {rad.mediji[0].tip === 'video' ? (
-                  <video
-                    src={rad.mediji[0].src}
-                    muted
-                    preload="metadata"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                ) : (
-                  <img
-                    src={rad.mediji[0].src}
-                    alt={rad.naslov}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                )}
-                {/* Oznaka za video / više medija */}
-                {(rad.mediji[0].tip === 'video' || rad.mediji.length > 1) && (
-                  <span className="absolute top-3 right-3 bg-black/60 text-white text-xs font-medium px-2.5 py-1 rounded-full">
-                    {rad.mediji[0].tip === 'video' ? '▶ Video' : `${rad.mediji.length} medija`}
-                  </span>
-                )}
+        {/* Video snimci — 1 kolona na mobilnom, 3 u redu na desktopu */}
+        <div className="mt-14 grid gap-6 grid-cols-1 lg:grid-cols-3">
+          {VIDEO_SNIMCI.map((v) => (
+            <div key={v.src} className="relative rounded-xl overflow-hidden border border-line shadow-sm bg-black">
+              <video
+                src={v.src}
+                controls
+                muted
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              />
+              {/* Tekst preko snimka */}
+              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-4 pt-10 pb-16 pointer-events-none">
+                <p className="text-white font-semibold text-sm">{v.naslov}</p>
+                {v.opis && <p className="text-white/85 text-xs mt-0.5">{v.opis}</p>}
               </div>
-              <div className="p-5">
-                <h3 className="font-semibold text-ink">{rad.naslov}</h3>
-                <p className="mt-1.5 text-sm text-muted">{rad.opis}</p>
-              </div>
-            </button>
+            </div>
           ))}
+        </div>
+
+        {/* Slider — jedan kvadrat, slika po slika */}
+        <div className="mt-14 max-w-xl mx-auto">
+          <div className="relative aspect-square rounded-xl overflow-hidden border border-line shadow-sm bg-white">
+            <button onClick={() => setOtvoren(idx)} className="block w-full h-full" aria-label="Uvećaj">
+              {MEDIJI[idx].tip === 'video' ? (
+                <video src={MEDIJI[idx].src} muted playsInline preload="metadata" className="w-full h-full object-cover" />
+              ) : (
+                <img src={MEDIJI[idx].src} alt={MEDIJI[idx].naslov} className="w-full h-full object-cover" />
+              )}
+            </button>
+
+            {/* Strelice */}
+            <button
+              onClick={() => setIdx((idx - 1 + MEDIJI.length) % MEDIJI.length)}
+              aria-label="Prethodna"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              onClick={() => setIdx((idx + 1) % MEDIJI.length)}
+              aria-label="Sledeća"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            {/* Brojač */}
+            <span className="absolute top-3 right-3 bg-black/60 text-white text-xs font-medium px-2.5 py-1 rounded-full">
+              {idx + 1} / {MEDIJI.length}
+            </span>
+          </div>
+
+          {/* Naslov i opis trenutnog rada */}
+          <div className="mt-4 text-center">
+            <h3 className="font-semibold text-ink">{MEDIJI[idx].naslov}</h3>
+            <p className="mt-1 text-sm text-muted">{MEDIJI[idx].opis}</p>
+          </div>
+
+          {/* Tačkice */}
+          <div className="mt-4 flex justify-center gap-2">
+            {MEDIJI.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setIdx(i)}
+                aria-label={`Slika ${i + 1}`}
+                className={`w-2.5 h-2.5 rounded-full transition-colors ${i === idx ? 'bg-brand-600' : 'bg-line hover:bg-muted'}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
@@ -453,9 +488,6 @@ function Recenzije() {
               <figcaption className="mt-6 pt-4 border-t border-line text-sm">
                 <p className="font-semibold text-ink">{r.ime}</p>
                 <p className="text-muted">{r.posao}</p>
-                {r.izvor && (
-                  <p className="mt-1 text-xs font-medium text-brand-600 uppercase tracking-wide">{r.izvor}</p>
-                )}
               </figcaption>
             </figure>
           ))}

@@ -7,23 +7,23 @@
 // u lightbox pregledu se listaju svi mediji tog rada.
 // Fajlove stavite u folder public/images/radovi/.
 // ============================================================
+
+// VIDEO SNIMCI — prikazuju se na vrhu sekcije "Naši radovi".
+// Fajlove stavite u folder public/videos/.
+export const VIDEO_SNIMCI = [
+  { src: '/videos/brodski pod.mp4', naslov:'Brodski pod u novom sjaju! Pogledajte transformaciju prije i posle brušenja i lakiranja' },
+  { src: '/videos/komplet tretman.mp4', naslov: 'Zašto bacati novac na nov tarket kada stari može da izgleda ovako ?' },
+  { src: '/videos/riblja kost.mp4', naslov: 'Kompletna sanacija, fugovanje, hoblovanje i lakiranje starog, rasušenog bukovog parketa.'},
+]
+
 export const RADOVI = [
   {
     naslov: 'Hrastov parket – riblja kost',
     opis: 'Ugradnja hrastovog parketa u ribljoj kosti, dnevna soba.',
     mediji: [
-      // Primer dodavanja videa i još jedne slike u isti rad:
       { tip: 'slika', src: '/images/radovi/hrast rk1.jpg' },
       { tip: 'slika', src: '/images/radovi/hrast rk2.jpg' },
       { tip: 'slika', src: '/images/radovi/hrast rk3.jpg' },
-      // { tip: 'video', src: '/images/radovi/klip-1.mp4' },
-    ],
-  },
-  {
-    naslov: 'Ugradnja gotovog višeslojnog parketa',
-    opis: 'Postavljanje višeslojnog parketa na lepak, stambeni objekat.',
-    mediji: [
-      { tip: 'slika', src: '/images/radovi/rad-2.svg' },
     ],
   },
   {
@@ -31,27 +31,6 @@ export const RADOVI = [
     opis: 'Kompletna renovacija postojećeg parketa, mat lak.',
     mediji: [
       { tip: 'slika', src: '/images/radovi/rad-3.svg' },
-    ],
-  },
-  {
-    naslov: 'Hrastov parket u dnevnom boravku',
-    opis: '[Opis rada — lokacija, tip parketa, vrsta obrade.]',
-    mediji: [
-      { tip: 'slika', src: '/images/radovi/rad-4.svg' },
-    ],
-  },
-  {
-    naslov: 'Ugradnja parketa u poslovnom prostoru',
-    opis: '[Opis rada — lokacija, tip parketa, vrsta obrade.]',
-    mediji: [
-      { tip: 'slika', src: '/images/radovi/rad-5.svg' },
-    ],
-  },
-  {
-    naslov: 'Renovacija parketa u stanu',
-    opis: '[Opis rada — lokacija, tip parketa, vrsta obrade.]',
-    mediji: [
-      { tip: 'slika', src: '/images/radovi/rad-6.svg' },
     ],
   },
 ]
