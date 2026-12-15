@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { RADOVI } from './data/radovi'
 import { MREZE } from './data/mreze'
 import { RECENZIJE } from './data/recenzije'
@@ -9,7 +9,7 @@ import { RECENZIJE } from './data/recenzije'
 const FIRMA = {
   naziv: 'Parketarske Usluge NS',
   slogan: 'Savršen pod koji traje decenijama.',
-  opis: 'Pozovite nas danas i saznajte više! +381 63 888 888',
+  opis: 'Pozovite nas danas da se dogovorimo!',
   email: 'mitar@mitar.rs',
   telefon: '+381 63 888 888',
   adresa: 'Novosadska 123, Novi Sad',
@@ -19,11 +19,16 @@ const FIRMA = {
 const O_NAMA_TEKST = 'Parketarske Usluge NS su tim majstora posvećenih preciznoj obradi i ugradnji drvenih podova u Novom Sadu i okolini. Već 10 godina pomažemo domaćinstvima i poslovnim prostorima da dobiju podove koji su lepi na pogled, prijatni pod nogama i dugotrajni u svakodnevnoj upotrebi.'
 
 // USP stavke u sekciji "O nama"
+// USP stavke u sekciji "O nama" — ikonice su u public/images/USPs/
 const USP = [
-  'Decenija iskustva',
-  'Pažnja prema detaljima',
-  'Poštovanje dogovora',
+  { tekst: 'Decenija iskustva', ikonica: '/images/USPs/1.png' },
+  { tekst: 'Pažnja prema detaljima', ikonica: '/images/USPs/2.png' },
+  { tekst: 'Poštovanje dogovora', ikonica: '/images/USPs/3.png' },
 ]
+
+// Podrazumevana ikonica za sve kartice usluga;
+// pojedinačnoj usluzi možete zadati svoju preko polja "ikonica".
+const IKONICA_USLUGE = '/images/usluge/259602.png'
 
 const USLUGE = [
   { naslov: 'Postavljanje parketa', opis: 'Ugradnja svih vrsta parketa, laminata i tarketta' },
@@ -48,8 +53,8 @@ function Header() {
   const [otvoreno, setOtvoreno] = useState(false)
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <header className="fixed top-0 inset-x-0 z-50 bg-cream/85 backdrop-blur-md border-b border-line">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         <a href="#pocetna" className="text-xl font-bold text-brand-700 tracking-tight">
           {FIRMA.naziv}
         </a>
@@ -60,22 +65,16 @@ function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors"
+              className="text-sm font-medium text-muted hover:text-brand-600 transition-colors"
             >
               {link.label}
             </a>
           ))}
-          <a
-            href="#kontakt"
-            className="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
-          >
-            Zatražite ponudu
-          </a>
         </nav>
 
         {/* Mobile dugme */}
         <button
-          className="md:hidden p-2 text-gray-600"
+          className="md:hidden p-2 text-muted"
           onClick={() => setOtvoreno(!otvoreno)}
           aria-label="Meni"
         >
@@ -91,24 +90,17 @@ function Header() {
 
       {/* Mobile meni */}
       {otvoreno && (
-        <nav className="md:hidden border-t border-gray-100 bg-white px-4 py-4 flex flex-col gap-3">
+        <nav className="md:hidden border-t border-line bg-cream px-4 py-4 flex flex-col gap-3">
           {NAVIGACIJA.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOtvoreno(false)}
-              className="text-sm font-medium text-gray-700 py-2"
+              className="text-sm font-medium text-muted py-2"
             >
               {link.label}
             </a>
           ))}
-          <a
-            href="#kontakt"
-            onClick={() => setOtvoreno(false)}
-            className="bg-brand-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg text-center"
-          >
-            Zatražite ponudu
-          </a>
         </nav>
       )}
     </header>
@@ -117,26 +109,44 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="pocetna" className="pt-32 pb-20 sm:pt-40 sm:pb-28 bg-gradient-to-b from-brand-50 to-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-tight">
+    <section id="pocetna" className="relative pt-40 pb-28 sm:pt-52 sm:pb-36">
+      {/* Pozadinska slika + tamni gradijent */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/hero2.jpg"
+          alt=""
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/75" />
+      </div>
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
           {FIRMA.slogan}
         </h1>
-        <p className="mt-6 text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
+        <p className="mt-6 text-lg sm:text-xl text-white/85 max-w-2xl mx-auto">
           {FIRMA.opis}
         </p>
+        <a
+          href={`tel:${FIRMA.telefon.replace(/\s/g, '')}`}
+          className="mt-4 inline-flex items-center gap-2.5 text-2xl sm:text-3xl font-bold text-white/95 hover:text-brand-200 transition-colors"
+        >
+          <svg className="w-7 h-7 sm:w-8 sm:h-8 text-brand-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          {FIRMA.telefon}
+        </a>
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
           <a
             href="#kontakt"
-            className="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-3.5 rounded-lg text-lg transition-colors"
+            className="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-3.5 rounded-lg text-lg transition-all hover:-translate-y-0.5 hover:shadow-lg"
           >
             Kontaktirajte nas
           </a>
           <a
-            href="#usluge"
-            className="border border-gray-300 hover:border-brand-600 hover:text-brand-600 text-gray-700 font-semibold px-8 py-3.5 rounded-lg text-lg transition-colors"
+            href="#radovi"
+            className="border border-white/50 hover:border-white hover:bg-white/10 text-white font-semibold px-8 py-3.5 rounded-lg text-lg transition-all hover:-translate-y-0.5"
           >
-            Naše usluge
+            Naši radovi
           </a>
         </div>
       </div>
@@ -146,21 +156,24 @@ function Hero() {
 
 function ONama() {
   return (
-    <section id="o-nama" className="py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center">O nama</h2>
-        <p className="mt-6 text-lg text-gray-600 text-center max-w-3xl mx-auto">
+    <section id="o-nama" className="py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl sm:text-4xl font-bold text-ink text-center">O nama</h2>
+        <p className="mt-6 text-lg text-muted text-center max-w-3xl mx-auto">
           {O_NAMA_TEKST}
         </p>
-        <ul className="mt-12 max-w-4xl mx-auto flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 lg:mx-auto lg:px-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:snap-none">
-          {USP.map((usp) => (
-            <li key={usp} className="flex items-center gap-3 bg-gray-50 rounded-xl px-5 py-4 border border-gray-100 shrink-0 snap-center min-w-[75%] sm:min-w-[55%] lg:min-w-0">
-              <span className="w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center shrink-0">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </span>
-              <span className="font-medium text-gray-900">{usp}</span>
+        <ul className="mt-14 max-w-4xl mx-auto grid grid-cols-2 gap-10 lg:grid-cols-3 lg:gap-8">
+          {USP.map((usp, i) => (
+            <li
+              key={usp.tekst}
+              className={`flex flex-col items-center text-center gap-3 ${i === USP.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}
+            >
+              <img
+                src={usp.ikonica}
+                alt=""
+                className="w-20 h-20 lg:w-24 lg:h-24 object-contain"
+              />
+              <span className="text-base font-medium text-ink">{usp.tekst}</span>
             </li>
           ))}
         </ul>
@@ -170,29 +183,67 @@ function ONama() {
 }
 
 function Usluge() {
+  const karusel = useRef(null)
+
+  function skrolaj(smer) {
+    if (karusel.current) {
+      karusel.current.scrollBy({ left: smer * karusel.current.clientWidth, behavior: 'smooth' })
+    }
+  }
+
   return (
-    <section id="usluge" className="py-20 sm:py-24 bg-gray-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center">Usluge</h2>
-        <p className="mt-6 text-lg text-gray-600 text-center max-w-3xl mx-auto">
+    <section id="usluge" className="py-16 sm:py-24 bg-sand">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl sm:text-4xl font-bold text-ink text-center">Usluge</h2>
+        <p className="mt-6 text-lg text-muted text-center max-w-3xl mx-auto">
           Naše usluge uključuju
         </p>
-        <div className="mt-14 grid gap-8 grid-cols-2 lg:grid-cols-3">
+
+        {/* Karusel — po 2 kartice u vidnom polju */}
+        <div
+          ref={karusel}
+          className="mt-14 flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth"
+        >
           {USLUGE.map((u) => (
             <div
               key={u.naslov}
-              className="bg-white rounded-2xl p-5 sm:p-8 border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+              className="bg-white rounded-xl p-5 sm:p-6 border border-line shadow-sm hover:shadow-md hover:-translate-y-1 transition-all shrink-0 snap-start w-[42%] sm:w-[30%] lg:w-[22%] aspect-square flex flex-col items-center justify-center text-center gap-4"
             >
-              <div className="w-12 h-12 bg-brand-600 text-white rounded-xl flex items-center justify-center mb-5">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                    d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
+              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-brand-600 text-white rounded-xl flex items-center justify-center overflow-hidden">
+                {(u.ikonica || IKONICA_USLUGE) ? (
+                  <img src={u.ikonica || IKONICA_USLUGE} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                      d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                )}
               </div>
-              <h3 className="text-xl font-semibold text-gray-900">{u.naslov}</h3>
-              <p className="mt-3 text-gray-600">{u.opis}</p>
+              <h3 className="text-base sm:text-lg font-semibold text-ink leading-snug">{u.naslov}</h3>
             </div>
           ))}
+        </div>
+
+        {/* Strelice za listanje */}
+        <div className="mt-6 flex justify-center gap-3">
+          <button
+            onClick={() => skrolaj(-1)}
+            aria-label="Prethodne usluge"
+            className="w-11 h-11 flex items-center justify-center rounded-full border border-line bg-white text-ink hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            onClick={() => skrolaj(1)}
+            aria-label="Sledeće usluge"
+            className="w-11 h-11 flex items-center justify-center rounded-full border border-line bg-white text-ink hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>
@@ -275,7 +326,7 @@ function Lightbox({ indeks, onZatvori, onPrethodna, onSledeca }) {
         <figcaption className="mt-4 text-center">
           <p className="text-white font-semibold text-lg">{rad.naslov}</p>
           <p className="text-gray-300 text-sm mt-1">{rad.opis}</p>
-          <p className="text-gray-500 text-xs mt-2">{indeks + 1} / {MEDIJI.length}</p>
+          <p className="text-muted text-xs mt-2">{indeks + 1} / {MEDIJI.length}</p>
         </figcaption>
       </figure>
     </div>
@@ -307,10 +358,10 @@ function Radovi() {
   )
 
   return (
-    <section id="radovi" className="py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center">Naši radovi</h2>
-        <p className="mt-6 text-lg text-gray-600 text-center max-w-3xl mx-auto">
+    <section id="radovi" className="py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl sm:text-4xl font-bold text-ink text-center">Naši radovi</h2>
+        <p className="mt-6 text-lg text-muted text-center max-w-3xl mx-auto">
           Pogledajte primere ugradnje, hoblovanja i lakiranja parketa iz naših prethodnih projekata.
         </p>
 
@@ -319,7 +370,7 @@ function Radovi() {
             <button
               key={rad.naslov}
               onClick={() => setOtvoren(prviMedijIndeks(i))}
-              className="group text-left rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow bg-white"
+              className="group text-left rounded-xl overflow-hidden border border-line shadow-sm hover:shadow-md hover:-translate-y-1 transition-all bg-white"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 {rad.mediji[0].tip === 'video' ? (
@@ -345,8 +396,8 @@ function Radovi() {
                 )}
               </div>
               <div className="p-5">
-                <h3 className="font-semibold text-gray-900">{rad.naslov}</h3>
-                <p className="mt-1.5 text-sm text-gray-600">{rad.opis}</p>
+                <h3 className="font-semibold text-ink">{rad.naslov}</h3>
+                <p className="mt-1.5 text-sm text-muted">{rad.opis}</p>
               </div>
             </button>
           ))}
@@ -371,7 +422,7 @@ function Zvezdice({ ocena }) {
       {Array.from({ length: 5 }, (_, i) => (
         <svg
           key={i}
-          className={`w-5 h-5 ${i < ocena ? 'text-amber-400' : 'text-gray-300'}`}
+          className={`w-5 h-5 ${i < ocena ? 'text-brand-500' : 'text-gray-300'}`}
           fill="currentColor"
           viewBox="0 0 20 20"
         >
@@ -384,24 +435,24 @@ function Zvezdice({ ocena }) {
 
 function Recenzije() {
   return (
-    <section id="recenzije" className="py-20 sm:py-24 bg-gray-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center">Šta kažu naši klijenti</h2>
-        <p className="mt-6 text-lg text-gray-600 text-center max-w-3xl mx-auto">
+    <section id="recenzije" className="py-16 sm:py-24 bg-sand">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl sm:text-4xl font-bold text-ink text-center">Šta kažu naši klijenti</h2>
+        <p className="mt-6 text-lg text-muted text-center max-w-3xl mx-auto">
           Ponosni smo na poverenje koje nam klijenti ukazuju — evo njihovih utisaka o našem radu.
         </p>
 
-        <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-4 sm:gap-8 grid-cols-2 lg:grid-cols-3">
           {RECENZIJE.map((r) => (
             <figure
               key={`${r.ime}-${r.posao}`}
-              className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm flex flex-col"
+              className="bg-white rounded-xl p-5 sm:p-8 border border-line shadow-sm flex flex-col"
             >
               <Zvezdice ocena={r.ocena} />
-              <blockquote className="mt-4 text-gray-700 flex-1">„{r.tekst}"</blockquote>
-              <figcaption className="mt-6 pt-4 border-t border-gray-100">
-                <p className="font-semibold text-gray-900">{r.ime}</p>
-                <p className="text-sm text-gray-500">{r.posao}</p>
+              <blockquote className="mt-4 text-muted flex-1 text-sm leading-relaxed">„{r.tekst}"</blockquote>
+              <figcaption className="mt-6 pt-4 border-t border-line text-sm">
+                <p className="font-semibold text-ink">{r.ime}</p>
+                <p className="text-muted">{r.posao}</p>
                 {r.izvor && (
                   <p className="mt-1 text-xs font-medium text-brand-600 uppercase tracking-wide">{r.izvor}</p>
                 )}
@@ -424,24 +475,24 @@ function Kontakt() {
   }
 
   return (
-    <section id="kontakt" className="py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center">Kontakt</h2>
-        <p className="mt-6 text-lg text-gray-600 text-center max-w-2xl mx-auto">
+    <section id="kontakt" className="py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl sm:text-4xl font-bold text-ink text-center">Kontakt</h2>
+        <p className="mt-6 text-lg text-muted text-center max-w-2xl mx-auto">
           Imate pitanje ili želite ponudu? Pišite nam — odgovaramo brzo.
         </p>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-2">
           {/* Forma */}
           {poslato ? (
-            <div className="bg-brand-50 border border-brand-100 rounded-2xl p-10 text-center self-center">
+            <div className="bg-brand-50 border border-brand-100 rounded-xl p-10 text-center self-center">
               <p className="text-xl font-semibold text-brand-700">Hvala na poruci!</p>
-              <p className="mt-2 text-gray-600">Javićemo vam se u najkraćem mogućem roku.</p>
+              <p className="mt-2 text-muted">Javićemo vam se u najkraćem mogućem roku.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="ime" className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="ime" className="block text-sm font-medium text-muted mb-1.5">
                   Ime i prezime
                 </label>
                 <input
@@ -449,11 +500,11 @@ function Kontakt() {
                   type="text"
                   required
                   placeholder="Vaše ime"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                  className="w-full rounded-lg border border-line px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                 />
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="email" className="block text-sm font-medium text-muted mb-1.5">
                   Email adresa
                 </label>
                 <input
@@ -461,11 +512,11 @@ function Kontakt() {
                   type="email"
                   required
                   placeholder="vas@email.com"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+                  className="w-full rounded-lg border border-line px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                 />
               </div>
               <div>
-                <label htmlFor="poruka" className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="poruka" className="block text-sm font-medium text-muted mb-1.5">
                   Poruka
                 </label>
                 <textarea
@@ -473,7 +524,7 @@ function Kontakt() {
                   required
                   rows={5}
                   placeholder="Kako vam možemo pomoći?"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none"
+                  className="w-full rounded-lg border border-line px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none"
                 />
               </div>
               <button
@@ -486,8 +537,8 @@ function Kontakt() {
           )}
 
           {/* Direktni podaci */}
-          <div className="bg-gray-50 rounded-2xl p-8 sm:p-10 border border-gray-100">
-            <h3 className="text-xl font-semibold text-gray-900">Direktni kontakt</h3>
+          <div className="bg-sand rounded-xl p-8 sm:p-10 border border-line">
+            <h3 className="text-xl font-semibold text-ink">Direktni kontakt</h3>
             <ul className="mt-6 space-y-5">
               <li className="flex items-start gap-4">
                 <span className="w-10 h-10 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center shrink-0">
@@ -496,8 +547,8 @@ function Kontakt() {
                   </svg>
                 </span>
                 <div>
-                  <p className="text-sm text-gray-500">Email</p>
-                  <a href={`mailto:${FIRMA.email}`} className="font-medium text-gray-900 hover:text-brand-600">
+                  <p className="text-sm text-muted">Email</p>
+                  <a href={`mailto:${FIRMA.email}`} className="font-medium text-ink hover:text-brand-600">
                     {FIRMA.email}
                   </a>
                 </div>
@@ -509,8 +560,8 @@ function Kontakt() {
                   </svg>
                 </span>
                 <div>
-                  <p className="text-sm text-gray-500">Telefon</p>
-                  <p className="font-medium text-gray-900">{FIRMA.telefon}</p>
+                  <p className="text-sm text-muted">Telefon</p>
+                  <p className="font-medium text-ink">{FIRMA.telefon}</p>
                 </div>
               </li>
               <li className="flex items-start gap-4">
@@ -521,8 +572,8 @@ function Kontakt() {
                   </svg>
                 </span>
                 <div>
-                  <p className="text-sm text-gray-500">Adresa</p>
-                  <p className="font-medium text-gray-900">{FIRMA.adresa}</p>
+                  <p className="text-sm text-muted">Adresa</p>
+                  <p className="font-medium text-ink">{FIRMA.adresa}</p>
                 </div>
               </li>
             </ul>
@@ -562,7 +613,7 @@ function DrustveneMreze() {
 
   return (
     <section className="bg-brand-900 py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="text-2xl sm:text-3xl font-bold text-white">Pratite naše radove</h2>
         <p className="mt-4 text-brand-100 max-w-2xl mx-auto">
           Pogledajte najnovije projekte, video zapise ugradnje i savete za održavanje parketa na našim društvenim mrežama.
@@ -591,8 +642,8 @@ function DrustveneMreze() {
 
 function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-400 py-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <footer className="bg-ink text-gray-400 py-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-white font-semibold text-lg">{FIRMA.naziv}</p>
         <nav className="flex gap-6">
           {NAVIGACIJA.map((link) => (
@@ -609,7 +660,7 @@ function Footer() {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans antialiased">
+    <div className="min-h-screen bg-cream text-ink font-sans antialiased">
       <Header />
       <main>
         <Hero />

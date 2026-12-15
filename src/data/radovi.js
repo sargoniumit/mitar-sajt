@@ -9,12 +9,13 @@
 // ============================================================
 export const RADOVI = [
   {
-    naslov: 'Hrastov klasični parket – riblja kost',
+    naslov: 'Hrastov parket – riblja kost',
     opis: 'Ugradnja hrastovog parketa u ribljoj kosti, dnevna soba.',
     mediji: [
-      { tip: 'slika', src: '/images/radovi/rad-1.svg' },
       // Primer dodavanja videa i još jedne slike u isti rad:
-      // { tip: 'slika', src: '/images/radovi/rad-1b.jpg' },
+      { tip: 'slika', src: '/images/radovi/hrast rk1.jpg' },
+      { tip: 'slika', src: '/images/radovi/hrast rk2.jpg' },
+      { tip: 'slika', src: '/images/radovi/hrast rk3.jpg' },
       // { tip: 'video', src: '/images/radovi/klip-1.mp4' },
     ],
   },
