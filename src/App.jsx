@@ -11,8 +11,7 @@ const FIRMA = {
   slogan: 'Savršen pod koji traje decenijama.',
   opis: 'Pozovite nas danas da se dogovorimo!',
   email: 'mitar@mitar.rs',
-  telefon: '+381 63 888 888',
-  adresa: 'Novosadska 123, Novi Sad',
+  telefon: '+381605625523'
 }
 
 // Tekst sekcije "O nama" — nezavisan od podnaslova u Hero sekciji
@@ -157,6 +156,9 @@ function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/75" />
       </div>
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p className="text-brand-200 font-semibold tracking-widest uppercase text-sm sm:text-base mb-4">
+          Ugradnja i obrada parketa — Novi Sad
+        </p>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
           {FIRMA.slogan}
         </h1>
@@ -173,12 +175,6 @@ function Hero() {
           {FIRMA.telefon}
         </a>
         <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="#kontakt"
-            className="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-3.5 rounded-lg text-lg transition-all hover:-translate-y-0.5 hover:shadow-lg"
-          >
-            Kontaktirajte nas
-          </a>
           <a
             href="#radovi"
             className="border border-white/50 hover:border-white hover:bg-white/10 text-white font-semibold px-8 py-3.5 rounded-lg text-lg transition-all hover:-translate-y-0.5"
@@ -207,7 +203,7 @@ function ONama() {
             >
               <img
                 src={usp.ikonica}
-                alt=""
+                alt={usp.tekst}
                 className="w-20 h-20 lg:w-24 lg:h-24 object-contain"
               />
               <span className="text-base font-medium text-ink">{usp.tekst}</span>
@@ -537,7 +533,7 @@ function Recenzije() {
               className="bg-white rounded-xl p-5 sm:p-8 border border-line shadow-sm flex flex-col"
             >
               <Zvezdice ocena={r.ocena} />
-              <blockquote className="mt-4 text-muted flex-1 text-sm leading-relaxed line-clamp-5">„{r.tekst}"</blockquote>
+              <blockquote className="mt-4 text-muted flex-1 text-sm leading-relaxed">„{r.tekst}"</blockquote>
               <figcaption className="mt-6 pt-4 border-t border-line text-sm">
                 <p className="font-semibold text-ink">{r.ime}</p>
                 <p className="text-muted">{r.posao}</p>
@@ -647,18 +643,6 @@ function Kontakt() {
                 <div>
                   <p className="text-sm text-muted">Telefon</p>
                   <p className="font-medium text-ink">{FIRMA.telefon}</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <span className="w-10 h-10 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center shrink-0">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </span>
-                <div>
-                  <p className="text-sm text-muted">Adresa</p>
-                  <p className="font-medium text-ink">{FIRMA.adresa}</p>
                 </div>
               </li>
             </ul>
