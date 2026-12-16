@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { RADOVI, VIDEO_SNIMCI } from './data/radovi'
 import { MREZE } from './data/mreze'
 import { RECENZIJE } from './data/recenzije'
@@ -26,18 +26,55 @@ const USP = [
   { tekst: 'Poštovanje dogovora', ikonica: '/images/USPs/3.png' },
 ]
 
-// Podrazumevana ikonica za sve kartice usluga;
-// pojedinačnoj usluzi možete zadati svoju preko polja "ikonica".
-const IKONICA_USLUGE = '/images/usluge/259602.png'
-
 const USLUGE = [
-  { naslov: 'Postavljanje parketa' },
-  { naslov: 'Hoblovanje parketa' },
-  { naslov: 'Fugovanje parketa' },
-  { naslov: 'Poliranje parketa' },
-  { naslov: 'Lakiranje parketa' },
-  { naslov: 'Ugradnja raznih tipova lajsni' },
- 
+  {
+    naslov: 'Ugradnja parketa',
+    opis: 'Profesionalna ugradnja svih vrsta drvenih podnih obloga, od pripreme podloge do završne obrade.',
+    stavke: [
+      'Klasični, višeslojni i tarket parket',
+      'Slaganje u riblju kost, brodski pod ili ševron',
+    ],
+    ikonica: 'pod',
+  },
+  {
+    naslov: 'Hoblovanje i poliranje parketa',
+    opis: 'Mašinsko hoblovanje starih i novougrađenih parketa do ravne, glatke površine, a zatim fino poliranje.',
+    stavke: [
+      'Uklanjanje stare laka, neravnina i oštećenja',
+      'Rad bez prašine uz usisivače na mašinama',
+      'Mogućnost bajcovanja u željeni ton',
+    ],
+    ikonica: 'hoblovanje',
+  },
+  {
+    naslov: 'Fugovanje parketa',
+    opis: 'Zatvaranje šupljina i pukotina između letvica za ujednačen i zdraviji pod.',
+    stavke: [
+      'Uklanjanje škripanja i promaja između letvica',
+      'Ujednačen, monolitan izgled poda',
+    ],
+    ikonica: 'fugovanje',
+  },
+  {
+    naslov: 'Lakiranje parketa',
+    opis: 'Zaštitni sloj laka koji čuva drvo od habanja, vlage i svakodnevne upotrebe.',
+    stavke: [
+      'Kvalitetni lakovi po vasem izboru - na bazi vode (bez neprijatnih mirisa) ili poliuretanski',
+      'Mat, polumat ili sjajni završni sloj',
+      'Više slojeva za dugotrajnu zaštitu',
+    ],
+    ikonica: 'lakiranje',
+  },
+  {
+    naslov: 'Ugradnja raznih tipova lajsni',
+    opis: 'Precizna montaža lajsni i prelaznih profila za urednu ivicu i završni izgled.',
+    stavke: [
+      'Drvene, MDF i PVC lajsne',
+      'Prelazni profili između prostorija',
+      'Tačno ugaono sečenje i pripajanje',
+    ],
+    ikonica: 'lajsne',
+  },
 ]
 
 const NAVIGACIJA = [
@@ -182,15 +219,35 @@ function ONama() {
   )
 }
 
+// Line-art ikonice za usluge (stroke stil, braon akcenat)
+const IKONICE_USLUGA = {
+  pod: (
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75}
+      d="M4 5h16M4 10h16M4 15h16M4 20h16M8 5v5M14 5v5M11 10v5M17 10v5M8 15v5M14 15v5" />
+  ),
+  hoblovanje: (
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75}
+      d="M4 19h16M6 19v-3l8-8 3 3-8 8H6zm8-8l2-2 2 2-2 2M15 5l4 4" />
+  ),
+  fugovanje: (
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75}
+      d="M4 6h16M4 12h16M4 18h16M9 6v6M15 12v6" />
+  ),
+  poliranje: (
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75}
+      d="M12 3l1.9 4.8L18.5 9l-4.6 1.2L12 15l-1.9-4.8L5.5 9l4.6-1.2L12 3zM18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16z" />
+  ),
+  lakiranje: (
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75}
+      d="M12 3s6 6.3 6 11a6 6 0 11-12 0c0-4.7 6-11 6-11zM9.5 14a2.5 2.5 0 002.5 2.5" />
+  ),
+  lajsne: (
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75}
+      d="M4 20V9l8-5 8 5v11M4 20h16M8 20v-6h8v6" />
+  ),
+}
+
 function Usluge() {
-  const karusel = useRef(null)
-
-  function skrolaj(smer) {
-    if (karusel.current) {
-      karusel.current.scrollBy({ left: smer * karusel.current.clientWidth, behavior: 'smooth' })
-    }
-  }
-
   return (
     <section id="usluge" className="py-16 sm:py-24 bg-sand">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -199,51 +256,47 @@ function Usluge() {
           Naše usluge uključuju
         </p>
 
-        {/* Karusel — po 2 kartice u vidnom polju */}
-        <div
-          ref={karusel}
-          className="mt-14 flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth"
-        >
+        <div className="mt-14 grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {USLUGE.map((u) => (
             <div
               key={u.naslov}
-              className="bg-white rounded-xl p-5 sm:p-6 border border-line shadow-sm [@media(hover:hover)]:hover:shadow-md [@media(hover:hover)]:hover:-translate-y-1 transition-all shrink-0 snap-start w-[42%] sm:w-[30%] lg:w-[22%] aspect-square flex flex-col items-center justify-center text-center gap-4"
+              className="bg-white rounded-xl p-5 sm:p-6 border border-line shadow-sm flex flex-col"
             >
-              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-brand-600 text-white rounded-xl flex items-center justify-center overflow-hidden">
-                {(u.ikonica || IKONICA_USLUGE) ? (
-                  <img src={u.ikonica || IKONICA_USLUGE} alt="" className="w-full h-full object-cover" />
-                ) : (
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                      d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                )}
+              {/* Ikona + naslov */}
+              <div className="flex items-center gap-3">
+                <svg className="w-9 h-9 text-brand-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  {IKONICE_USLUGA[u.ikonica]}
+                </svg>
+                <h3 className="text-lg font-semibold text-ink leading-snug">{u.naslov}</h3>
               </div>
-              <h3 className="text-base sm:text-lg font-semibold text-ink leading-snug">{u.naslov}</h3>
+
+              {/* Opis */}
+              <p className="mt-4 text-[15px] sm:text-base text-muted leading-relaxed">{u.opis}</p>
+
+              {/* Stavke */}
+              <ul className="mt-4 space-y-2.5">
+                {u.stavke.map((s) => (
+                  <li key={s} className="flex items-start gap-2.5 text-[15px] text-ink">
+                    <svg className="w-4.5 h-4.5 w-[18px] h-[18px] text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                    </svg>
+                    {s}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Link ka kontaktu */}
+              <a
+                href="#kontakt"
+                className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors"
+              >
+                Zatraži procenu
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
             </div>
           ))}
-        </div>
-
-        {/* Strelice za listanje */}
-        <div className="mt-6 flex justify-center gap-3">
-          <button
-            onClick={() => skrolaj(-1)}
-            aria-label="Prethodne usluge"
-            className="w-11 h-11 flex items-center justify-center rounded-full border border-line bg-white text-ink hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button
-            onClick={() => skrolaj(1)}
-            aria-label="Sledeće usluge"
-            className="w-11 h-11 flex items-center justify-center rounded-full border border-line bg-white text-ink hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
         </div>
       </div>
     </section>

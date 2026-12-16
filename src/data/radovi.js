@@ -18,19 +18,18 @@ export const VIDEO_SNIMCI = [
 
 export const RADOVI = [
   {
-    naslov: 'Hrastov parket – riblja kost',
-    opis: 'Ugradnja hrastovog parketa u ribljoj kosti, dnevna soba.',
     mediji: [
-      { tip: 'slika', src: '/images/radovi/hrast rk1.jpg' },
-      { tip: 'slika', src: '/images/radovi/hrast rk2.jpg' },
+      { tip: 'slika', src: '/images/radovi/pre1C.png' },
+      { tip: 'slika', src: '/images/radovi/posle1c.png' },
+      { tip: 'slika', src: '/images/radovi/pre2C.png' },
+      { tip: 'slika', src: '/images/radovi/posle2c.png' },
+      { tip: 'slika', src: '/images/radovi/pre3C.png' },
+      { tip: 'slika', src: '/images/radovi/posle3c.png' },
+      { tip: 'slika', src: '/images/radovi/pre4C.png' },
+      { tip: 'slika', src: '/images/radovi/posle4c.png' },
+      { tip: 'slika', src: '/images/radovi/pre5C.png' },
+      { tip: 'slika', src: '/images/radovi/posle5c.png' },
       { tip: 'slika', src: '/images/radovi/hrast rk3.jpg' },
     ],
-  },
-  {
-    naslov: 'Hoblovanje i lakiranje starog parketa',
-    opis: 'Kompletna renovacija postojećeg parketa, mat lak.',
-    mediji: [
-      { tip: 'slika', src: '/images/radovi/rad-3.svg' },
-    ],
-  },
+  }
 ]
