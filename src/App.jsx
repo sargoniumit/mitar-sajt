@@ -49,7 +49,7 @@ const USLUGE = [
     naslov: 'Fugovanje parketa',
     opis: 'Zatvaranje šupljina i pukotina između letvica za ujednačen i zdraviji pod.',
     stavke: [
-      'Uklanjanje škripanja i promaja između letvica',
+      'Uklanjanje škripanja i zazora između letvica',
       'Ujednačen, monolitan izgled poda',
     ],
     ikonica: 'fugovanje',

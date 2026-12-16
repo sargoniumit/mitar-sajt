@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Kada dobijete domen, dodajte:
+# Sitemap: https://parketarske-usluge-ns.rs/sitemap.xml
