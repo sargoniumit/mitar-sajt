@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { RADOVI, VIDEO_SNIMCI } from './data/radovi'
 import { MREZE } from './data/mreze'
 import { RECENZIJE } from './data/recenzije'
@@ -391,6 +391,17 @@ const MEDIJI = RADOVI.flatMap((rad) =>
 function Radovi() {
   const [otvoren, setOtvoren] = useState(null)
   const [idx, setIdx] = useState(0)
+  const slajder = useRef(null)
+
+  function idiNa(i) {
+    const cilj = (i + MEDIJI.length) % MEDIJI.length
+    slajder.current?.scrollTo({ left: cilj * slajder.current.clientWidth, behavior: 'smooth' })
+    setIdx(cilj)
+  }
+
+  function naSkrol(e) {
+    setIdx(Math.round(e.target.scrollLeft / e.target.clientWidth))
+  }
 
   const zatvori = useCallback(() => setOtvoren(null), [])
   const prethodna = useCallback(
@@ -434,17 +445,34 @@ function Radovi() {
         {/* Slider — jedan kvadrat, slika po slika */}
         <div className="mt-14 max-w-xl mx-auto">
           <div className="relative aspect-square rounded-xl overflow-hidden border border-line shadow-sm bg-white">
-            <button onClick={() => setOtvoren(idx)} className="block w-full h-full" aria-label="Uvećaj">
-              {MEDIJI[idx].tip === 'video' ? (
-                <video src={MEDIJI[idx].src} muted playsInline preload="metadata" className="w-full h-full object-cover" />
-              ) : (
-                <img src={MEDIJI[idx].src} alt={MEDIJI[idx].naslov} className="w-full h-full object-cover" />
-              )}
-            </button>
+            {/* Slajd traka — swipe na dodir */}
+            <div
+              ref={slajder}
+              onScroll={naSkrol}
+              className="flex h-full overflow-x-auto snap-x snap-mandatory scroll-smooth"
+            >
+              {MEDIJI.map((m, i) => (
+                <div key={i} className="w-full h-full shrink-0 snap-center">
+                  {m.tip === 'video' ? (
+                    <video src={m.src} muted playsInline preload="metadata" className="w-full h-full object-cover" />
+                  ) : (
+                    <img
+                      src={m.src}
+                      alt={m.naslov}
+                      draggable="false"
+                      onClick={() => {
+                        if (window.matchMedia('(hover: hover)').matches) setOtvoren(i)
+                      }}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
 
             {/* Strelice */}
             <button
-              onClick={() => setIdx((idx - 1 + MEDIJI.length) % MEDIJI.length)}
+              onClick={() => idiNa(idx - 1)}
               aria-label="Prethodna"
               className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors"
             >
@@ -453,7 +481,7 @@ function Radovi() {
               </svg>
             </button>
             <button
-              onClick={() => setIdx((idx + 1) % MEDIJI.length)}
+              onClick={() => idiNa(idx + 1)}
               aria-label="Sledeća"
               className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors"
             >
@@ -463,7 +491,7 @@ function Radovi() {
             </button>
 
             {/* Brojač */}
-            <span className="absolute top-3 right-3 bg-black/60 text-white text-xs font-medium px-2.5 py-1 rounded-full">
+            <span className="absolute top-3 right-3 bg-black/60 text-white text-xs font-medium px-2.5 py-1 rounded-full pointer-events-none">
               {idx + 1} / {MEDIJI.length}
             </span>
           </div>
@@ -479,7 +507,7 @@ function Radovi() {
             {MEDIJI.map((_, i) => (
               <button
                 key={i}
-                onClick={() => setIdx(i)}
+                onClick={() => idiNa(i)}
                 aria-label={`Slika ${i + 1}`}
                 className={`w-2.5 h-2.5 rounded-full transition-colors ${i === idx ? 'bg-brand-600' : 'bg-line hover:bg-muted'}`}
               />
