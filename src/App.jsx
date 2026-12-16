@@ -10,7 +10,7 @@ const FIRMA = {
   naziv: 'Parketarske Usluge NS',
   slogan: 'Savršen pod koji traje decenijama.',
   opis: 'Pozovite nas danas da se dogovorimo!',
-  email: 'mitar@mitar.rs',
+  email: 'mitarmrdic08@gmail.com',
   telefon: '+381605625523'
 }
 
