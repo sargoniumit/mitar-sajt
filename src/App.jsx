@@ -574,13 +574,29 @@ function Recenzije() {
   )
 }
 
+const FORMSPREE_URL = 'https://formspree.io/f/mzegvgaw'
+
 function Kontakt() {
   const [poslato, setPoslato] = useState(false)
+  const [greska, setGreska] = useState(false)
+  const [saljeSe, setSaljeSe] = useState(false)
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    // TODO: ovde povezati slanje forme (email servis ili backend)
-    setPoslato(true)
+    setSaljeSe(true)
+    setGreska(false)
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        body: new FormData(e.target),
+        headers: { Accept: 'application/json' },
+      })
+      if (res.ok) setPoslato(true)
+      else setGreska(true)
+    } catch {
+      setGreska(true)
+    }
+    setSaljeSe(false)
   }
 
   return (
@@ -606,6 +622,7 @@ function Kontakt() {
                 </label>
                 <input
                   id="ime"
+                  name="ime"
                   type="text"
                   required
                   placeholder="Vaše ime"
@@ -618,6 +635,7 @@ function Kontakt() {
                 </label>
                 <input
                   id="email"
+                  name="email"
                   type="email"
                   required
                   placeholder="vas@email.com"
@@ -630,17 +648,24 @@ function Kontakt() {
                 </label>
                 <textarea
                   id="poruka"
+                  name="poruka"
                   required
                   rows={5}
                   placeholder="Kako vam možemo pomoći?"
                   className="w-full rounded-lg border border-line px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none"
                 />
               </div>
+              {greska && (
+                <p className="text-sm text-red-600">
+                  Slanje nije uspelo. Pokušajte ponovo ili nas kontaktirajte direktno telefonom.
+                </p>
+              )}
               <button
                 type="submit"
-                className="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-3.5 rounded-lg transition-colors"
+                disabled={saljeSe}
+                className="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white font-semibold px-8 py-3.5 rounded-lg transition-colors"
               >
-                Pošaljite poruku
+                {saljeSe ? 'Šalje se...' : 'Pošaljite poruku'}
               </button>
             </form>
           )}

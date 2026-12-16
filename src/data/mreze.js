@@ -5,10 +5,10 @@
 export const MREZE = [
   {
     naziv: 'Instagram',
-    url: 'https://instagram.com/vas-profil',
-    nalog: '@vas-profil',
+    url: 'https://www.instagram.com/mitarmrda9',
+    nalog: '@mitarmrda9',
     ikonica: 'instagram',
-    aktivna: true,
+    aktivna: false,
   },
   {
     naziv: 'Facebook',
