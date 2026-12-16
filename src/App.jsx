@@ -156,8 +156,8 @@ function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/75" />
       </div>
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p className="text-brand-200 font-semibold tracking-widest uppercase text-sm sm:text-base mb-4">
-          Ugradnja i obrada parketa — Novi Sad
+        <p className="text-brand-200 font-semibold tracking-widest uppercase text-sm sm:text-base mb-4 leading-relaxed">
+          Ugradnja i obrada parketa<br />Novi Sad
         </p>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
           {FIRMA.slogan}
