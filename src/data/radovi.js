@@ -18,7 +18,7 @@ export const VIDEO_SNIMCI = [
 
 export const RADOVI = [
   {
-    naslov: 'Renovaviranje parketa',
+    naslov: 'Renoviranje parketa',
     opis: 'Pre i posle — hoblovanje, fugovanje i lakiranje parketa.',
     mediji: [
       { tip: 'slika', src: '/images/radovi/pre1C.png' },
