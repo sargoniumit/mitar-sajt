@@ -32,7 +32,6 @@ export const RADOVI = [
       { tip: 'slika', src: '/images/radovi/9.jpg' },
       { tip: 'slika', src: '/images/radovi/10.jpg' },
       { tip: 'slika', src: '/images/radovi/11.jpg' },
-      { tip: 'slika', src: '/images/radovi/12.jpg' },
       { tip: 'slika', src: '/images/radovi/13.jpg' },
       { tip: 'slika', src: '/images/radovi/14.jpg' },
       { tip: 'slika', src: '/images/radovi/15.jpg' },
